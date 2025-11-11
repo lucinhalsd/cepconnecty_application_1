@@ -28,4 +28,16 @@ class Endereco {
       estado:json['estado'],
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'cep': cep,
+      'logradouro': logradouro,
+      'complemento': complemento,
+      'bairro': bairro,
+      'localidade': localidade,
+      'uf': uf,
+      'estado': estado,
+    };
+  }
 }

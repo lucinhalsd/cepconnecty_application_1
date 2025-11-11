@@ -37,11 +37,32 @@ List<String> _cepsConsultados = [];
       _temInternet = conectado;
     });
 
-    setState{() {} };
+    
+  }
+
+  Future<void> _carregarCepsConsultados() async {    // Carrega os ceps consultados
+  try {
+     final ceps = await _viaCep.ListarCepsConsultados();
+    setState(() {
+      _cepsConsultados = ceps;
+    });
+  } catch (e) {
+    debugPrint('Erro ao carregar Ceps consultados: $e');
+    
+  }
+    
   }
 
   Future<void> _buscar() async {
     final cep = _controllerCep.text.trim();
+
+    if(cep.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Por favor, insira um CEP válido.')),
+      );
+      return;
+    }
+      
     setState(() {
       _buscando = true;
       _erro = null;
@@ -52,11 +73,16 @@ List<String> _cepsConsultados = [];
       final endereco = await _viaCep.buscarEndereco(cep);
       setState(() {
         _endereco = endereco;
+        _cepsConsultados.add(cep);
       });
-      _historico = await _viaCep.ListarCepsConsultados();
+      
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text( _temInternet ? 'CEP encontrado online!': 'CEP encontrado no ache.'),
-        )),
+        SnackBar
+        (content: Text( _temInternet 
+        ? 'CEP encontrado online!'
+        : 'CEP encontrado no ache.'),
+        ),
+      );
       
     } catch (e) {
       setState(() {

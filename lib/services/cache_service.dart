@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:cepconnecty_application_1/Models/endereco.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CacheService {
@@ -11,14 +12,14 @@ class CacheService {
         ? jsonDecode(jsonString) : {};
 
     ceps[cep] = endereco.toJson();
-    await prefs.setString(_chaveCeps, jsonEncode(ceps));
+    await prefs.setString(_chavesCeps, jsonEncode(ceps));
 
     print('Endereço do CEP $cep salvo no cache.'); 
     // Implementation to cache the list of CEPs
   }
   Future<Endereco?> buscarEndereco(String cep) async {    //Busca um endereço salvo pelo cep
     final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_chaveCeps);
+    final jsonString = prefs.getString(_chavesCeps);
     if (jsonString == null) {
       print('Nenhum CEP no cache.');
       return null;
@@ -35,7 +36,7 @@ class CacheService {
 
   Future<List<String>> listarCepsConsultados() async {  //Lista os ceps salvos
     final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(_chaveCeps);
+    final jsonString = prefs.getString(_chavesCeps);
     if (jsonString == null) return [];
 
     final ceps = jsonDecode(jsonString) as Map<String, dynamic>;
@@ -44,7 +45,7 @@ class CacheService {
 
   Future<void> limparCache() async {  //Limpa todos os dados  do cache
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_chaveCeps);
+    await prefs.remove(_chavesCeps);
     print('Cache de endereços limpo.');
   }
 }

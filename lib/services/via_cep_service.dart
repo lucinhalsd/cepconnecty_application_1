@@ -1,3 +1,4 @@
+import 'package:cepconnecty_application_1/Models/endereco.dart';
 import 'package:cepconnecty_application_1/services/connectivity_service.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
@@ -11,9 +12,9 @@ class ViaCepService {
    cep = cep.replaceAll (RegExp(r'[^0-9]'), '');
     if (cep.length != 8)
      throw Exception('CEP inválido');
-  }
-    final conectadao = await _connectivityService._temInternet();
-    print('Status: ${temIntenet ? "Online" : "Offline"}');
+  
+    final conectadao = await _connectivityService.checkconnectivity();
+    print('Status: ${Conectado? "Online" : "Offline"}');
 
     if (conectado) {
       try {
@@ -48,6 +49,10 @@ class ViaCepService {
 
      Future<List<String>>obterHistorico() => _cacheService.listarCepsConsultados();
      Future<void> limparHistorico() => _cacheService.limparCache();
+}
+
+class Conectado {
+  
 }
     
       
